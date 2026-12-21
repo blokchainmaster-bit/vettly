@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vettly · Pons terminal</title>
+<meta name="description" content="Every Pons launch on Robinhood Chain, scored from on-chain data with the reasons shown. Free terminal, 0% fee trading from your own wallet.">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="m" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#141613"/><path d="M8.5 10.5 15 22l8.5-14" fill="none" stroke="#C9F23A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top">
+  <div class="in">
+    <a class="logo" href="/"><svg><use href="#m"/></svg><span>Vettly</span></a>
+    <nav class="tabs">
+      <a href="/board" data-r="board">Board</a>
+      <a href="/alerts" data-r="alerts">Alerts</a>
+      <a href="/docs">How scores work</a>
+    </nav>
+    <div class="search">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input id="q" placeholder="Ticker, token address or wallet" autocomplete="off" spellcheck="false" aria-label="Search">
+      <kbd>/</kbd>
+      <div class="sres" id="sres" hidden></div>
+    </div>
+    <button class="btn dark wbtn" id="connect"><svg class="ico"><use href="#i-wallet"/></svg><span>Connect</span></button>
+  </div>
+  <div class="strip" id="strip">
+    <div><span>Launches 24h</span><b id="s-l">—</b></div>
+    <div><span>Pons volume 24h</span><b id="s-v">—</b></div>
+    <div><span>Traders 24h</span><b id="s-t">—</b></div>
+    <div><span>Dev sells 24h</span><b id="s-d">—</b></div>
+    <div><span>ETH</span><b id="s-e">—</b></div>
+    <div class="live"><i class="dot" id="s-dot"></i><span id="s-lag">connecting…</span></div>
+  </div>
+</header>
+<main id="view"></main>
+<div class="feed" id="feed" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

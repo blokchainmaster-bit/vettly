@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vettly · Every Pons launch, vetted</title>
+<meta name="description" content="Vettly scores every Pons launch on Robinhood Chain from on-chain data and shows the reasons line by line. Free terminal, alerts, wallet lookups, 0% fee trading.">
+<link rel="icon" href="/assets/mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#141613"/><path d="M8.5 10.5 15 22l8.5-14" fill="none" stroke="#C9F23A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+</svg>
+
+<header class="nav" id="nav"><div class="wrap bar">
+  <a class="logo" href="/"><svg><use href="#m"/></svg>Vettly</a>
+  <nav class="links"><a href="#report">The report</a><a href="#tools">Tools</a><a href="#vet">$VET</a><a href="/docs">Docs</a></nav>
+  <div class="r">
+    <span class="cachip" title="Contract address"><b>$VET</b><span id="ca">CA at launch</span><button id="cacopy" aria-label="Copy contract address" hidden><svg class="ico"><use href="#i-copy"/></svg></button></span>
+    <a class="btn dark" href="/board">Open terminal <span class="ar">→</span></a>
+  </div>
+</div></header>
+
+<main>
+<section class="hero wrap">
+  <span class="tag"><b>LIVE</b> Reading every Pons launch on Robinhood Chain</span>
+  <h1>
+    <span class="ln">Every Pons launch,</span>
+    <span class="ln"><span class="ichip"><span class="stamp strong" id="hs">78</span><span class="cnt"><span>score</span><b id="hsym">$—</b></span></span> vetted <span class="ichip"><span class="cnt"><span>launches 24h</span><b id="hl">—</b></span></span> before</span>
+    <span class="ln">you click buy.</span>
+  </h1>
+  <p class="lead">Vettly scores each new token from what the chain shows: who sniped it, what the dev did, how the bags are spread. Every point comes with its reason.</p>
+  <div class="ctas"><a class="btn dark lg" href="/board">Open the terminal <span class="ar">→</span></a><a class="btn lg" href="#report">How the score works</a></div>
+  <p class="note">Free · no sign-up · trades from your own wallet with 0% Vettly fee</p>
+
+  <div class="frame rv" id="frame">
+    <div class="mini">
+      <div class="col"><header>Just launched <i class="dot"></i></header><div id="m-fresh"></div></div>
+      <div class="col"><header>Heating up</header><div id="m-hot"></div></div>
+      <div class="col"><header>Holding up</header><div id="m-holding"></div></div>
+    </div>
+    <span class="cap" id="cap">Live board · loading…</span>
+  </div>
+
+  <div class="strip2 rv">
+    <div><b id="k-l">—</b><span>Pons launches, 24h</span></div>
+    <div><b id="k-v">—</b><span>Volume on those launches, 24h</span></div>
+    <div><b id="k-t">—</b><span>Wallets trading them</span></div>
+    <div><b id="k-d">—</b><span>Dev sells caught</span></div>
+  </div>
+</section>
+
+<section class="s wrap" id="report">
+  <div class="shead rv"><div><span class="tag2">The report</span><h2>A score you can argue with.</h2></div><p>Most scanners give you a number. Vettly gives you <b>the ledger behind it</b>: start at 50, and every check adds or takes points with the on-chain fact that caused it.</p></div>
+  <div class="split">
+    <div class="steps" id="steps">
+      <button class="step on" data-k="launch"><h3><i>01</i>The launch</h3><p>Wallets that bought in the launch block, and snipers from the first seconds: how much they still hold.</p><span class="pg"></span></button>
+      <button class="step" data-k="dev"><h3><i>02</i>The dev</h3><p>Did the creator sell? How much do they hold? What happened to their last launches: did they dump those too?</p><span class="pg"></span></button>
+      <button class="step" data-k="crowd"><h3><i>03</i>The crowd</h3><p>How many different buyers, how much the top 10 hold, and whether the volume is people or one bot trading with itself.</p><span class="pg"></span></button>
+      <button class="step" data-k="stamp"><h3><i>04</i>The stamp</h3><p>Strong, fair, caution or risky. Updated every few seconds while the token trades. It is a reading of the chain, never advice.</p><span class="pg"></span></button>
+    </div>
+    <div class="stage rv">
+      <div class="rcard">
+        <div class="h"><span class="timg" id="r-img">—</span><div><b id="r-sym">$—</b><small id="r-meta">loading a live token…</small></div><span class="stamp" id="r-stamp">—</span></div>
+        <div class="why" id="r-why"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s wrap" id="tools">
+  <div class="shead rv"><div><span class="tag2">The terminal</span><h2>Built for the first hour of a launch.</h2></div><p>The window where most money is made and lost on Pons. <b>Everything here is read straight from Robinhood Chain</b>, no third-party feeds.</p></div>
+  <div class="bento">
+    <div class="bc w3 rv"><div class="st"><div class="dev" id="b-dev"><div><span>Dev record</span><span class="muted">loading…</span></div></div></div><h3>The dev's last launches</h3><p>One click shows every other token the creator launched, how high it went and whether they sold.</p></div>
+    <div class="bc w3 rv"><div class="st"><div class="churn"><div class="vs"><div><b id="b-tr">—</b><span>trades</span></div><div><b id="b-ho">—</b><span>holders</span></div></div><span id="b-ch" style="display:block;margin-top:12px">waiting for a flagged token</span></div></div><h3>Bot churn, caught</h3><p>Big trade counts with no holders behind them get flagged, so fake volume doesn't fool the board.</p></div>
+    <div class="bc rv"><div class="st"><div class="toasts" id="b-toasts"></div></div><h3>Alerts that matter</h3><p>Dev sells, 1 ETH+ buys and graduations, in the page and as browser notifications.</p></div>
+    <div class="bc rv"><div class="st"><div class="fee">0%<small>Vettly fee on trades</small></div></div><h3>Trade from the report</h3><p>Buy or sell from your own wallet through the same Pons contracts. Vettly never holds funds.</p></div>
+    <div class="bc rv"><div class="st"><div class="pnl"><div><span>Tokens traded</span><b>14</b></div><div><span>Spent</span><b>$812</b></div><div><span>Result</span><b class="up">+$146</b></div><div><span>Win rate</span><b>43%</b></div></div></div><h3>Look up any wallet</h3><p>Paste an address: its Pons trades, result per token and launches. Example figures shown.</p></div>
+  </div>
+</section>
+
+<section class="s wrap" id="vet">
+  <div class="shead rv"><div><span class="tag2">$VET</span><h2>The token behind the terminal.</h2></div><p>$VET launches on Pons. <b>The terminal stays free for everyone</b>; creator fees from $VET pay for the servers and the indexer.</p></div>
+  <div class="tok">
+    <div class="bc rv"><div class="st"><div class="big" id="vet-ca" style="font-size:28px;font-family:var(--mono);letter-spacing:0">CA at launch</div></div><h3>Contract</h3><p>Posted here, on the nav and on X the minute it exists. Anything earlier is not us.</p></div>
+    <div class="bc rv"><div class="st"><div class="flow"><span>$VET creator fees</span><i>→</i><span>servers + indexer</span><i>→</i><span>free terminal</span></div></div><h3>Where the fees go</h3><p>Planned holder perks (alert bot, API access) are announced only when they work. Nothing is promised before then.</p></div>
+  </div>
+</section>
+
+<section class="s wrap">
+  <div class="shead rv"><div><span class="tag2">FAQ</span><h2>Straight answers.</h2></div><p>If something here is wrong, <b>the chain wins</b>. Every number links to the explorer.</p></div>
+  <div class="faq rv">
+    <details><summary>Is a high score a buy signal?</summary><p>No. The score reads what already happened on-chain: snipers, dev actions, holder spread. It can't see the future and a strong token can still go to zero. It is not financial advice.</p></details>
+    <details><summary>Where does the data come from?</summary><p>Vettly runs its own indexer on the Robinhood Chain RPC: Pons launch events, every Uniswap v4 swap in Pons pools, bonding curve trades and token transfers. No third-party APIs.</p></details>
+    <details><summary>Which tokens are covered?</summary><p>Every Pons launch (instant pools and bonding curves) from the last 72 hours paired with ETH. Tokens paired with other assets are listed but not yet priced.</p></details>
+    <details><summary>Is trading through Vettly safe?</summary><p>Your wallet signs every transaction and sends it straight to the Pons contracts (Uniswap v4 Universal Router or the bonding curve). Vettly adds no fee and never holds funds. The code has not been audited; trade amounts you can afford to lose.</p></details>
+    <details><summary>Is Vettly affiliated with Pons or Robinhood?</summary><p>No. Vettly is an independent tool that reads public on-chain data.</p></details>
+  </div>
+</section>
+
+<section class="wrap"><div class="close rv"><h2>See the next launch <span class="hl" style="color:var(--ink)">before</span> you ape it.</h2><p>The board updates every few seconds. No account, no fee.</p><a class="btn hlb lg" href="/board">Open the terminal <span class="ar">→</span></a></div></section>
+</main>
+
+<footer class="wrap">
+  <div><a class="logo" href="/"><svg><use href="#m"/></svg>Vettly</a><p style="margin-top:12px;max-width:320px">On-chain scores for every Pons launch on Robinhood Chain.</p></div>
+  <div><h4>Product</h4><a href="/board">Terminal</a><a href="/alerts">Alerts</a><a href="/docs">How scores work</a></div>
+  <div><h4>Links</h4><a href="https://x.com/" id="xlink" rel="noopener">X</a><a href="https://robinhoodchain.blockscout.com" rel="noopener">Explorer</a></div>
+  <p class="disc">Vettly is an independent tool, not affiliated with Pons, Robinhood or Uniswap. Scores are automated readings of public on-chain data, not financial advice. $VET is a utility token with no promise of profit. The software has not been audited.</p>
+</footer>
+
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const usd = (v) => v == null ? "—" : v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + v.toFixed(0);
+const age = (s) => s < 3600 ? ((s / 60) | 0) + "m" : s < 86400 ? ((s / 3600) | 0) + "h" : ((s / 86400) | 0) + "d";
+const img = (t) => { const u = t.image && t.addr ? "/api/img/" + t.addr : null; return `<span class="timg">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}${esc((t.symbol || "?").slice(0, 2))}</span>`; };
+const api = (p) => fetch("/api" + p).then((r) => (r.ok ? r.json() : Promise.reject(r)));
+
+addEventListener("scroll", () => { $("#nav").classList.toggle("solid", scrollY > 20); $("#prog").style.width = (scrollY / (document.body.scrollHeight - innerHeight)) * 100 + "%"; }, { passive: true });
+const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("on"), io.unobserve(e.target))), { threshold: .12 });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// live board in the hero frame
+const seen = new Set();
+async function board() {
+  const d = await api("/board").catch(() => null);
+  if (!d) { $("#cap").textContent = "Live board · offline right now"; return; }
+  const boot = !seen.size;
+  for (const k of ["fresh", "hot", "holding"]) {
+    $("#m-" + k).innerHTML = d[k].slice(0, 5).map((c) => {
+      const n = !boot && !seen.has(c.addr); seen.add(c.addr);
+      return `<a class="row${n ? " in" : ""}" href="/t/${c.addr}">${img(c)}<div><b>${esc(c.symbol)}</b><small>${age(c.ageS)} · mc ${usd(c.mcapUsd)} · ${c.holders} holders</small></div><span class="stamp ${c.band}">${c.score}</span></a>`;
+    }).join("") || `<div class="row"><div></div><small class="muted">waiting for data…</small></div>`;
+  }
+  $("#cap").textContent = "Live board · real Pons tokens · updates every 5s";
+  const top = d.hot[0] ?? d.fresh[0];
+  if (top) { $("#hs").textContent = top.score; $("#hs").className = "stamp " + top.band; $("#hsym").textContent = "$" + top.symbol.slice(0, 8); }
+  return d;
+}
+async function stats() {
+  const s = await api("/stats").catch(() => null); if (!s) return;
+  $("#hl").textContent = s.launches24h; $("#k-l").textContent = s.launches24h; $("#k-v").textContent = usd(s.volume24hUsd);
+  $("#k-t").textContent = s.traders24h.toLocaleString(); $("#k-d").textContent = s.devSells24h;
+}
+
+// report demo: a real token's ledger, lines lit per step
+const groups = { launch: /snip|launch block/i, dev: /dev|launch/i, crowd: /top 10|buyers|traders|holders|spread|churn|per buyer|ticker/i, stamp: /./ };
+let rep = null, stepI = 0, stepT;
+async function report(d) {
+  const pick = d?.holding?.[0] ?? d?.hot?.[0];
+  if (!pick) return;
+  const t = await api("/token/" + pick.addr).catch(() => null); if (!t) return;
+  rep = t;
+  $("#r-img").outerHTML = img(t).replace('class="timg"', 'class="timg" id="r-img"');
+  $("#r-sym").textContent = "$" + t.symbol; $("#r-meta").textContent = `${age(t.ageS)} old · ${t.holders} holders · live data`;
+  $("#r-stamp").textContent = t.score; $("#r-stamp").className = "stamp " + t.band;
+  $("#r-why").innerHTML = t.why.map((w) => `<div class="${w.pts > 0 ? "p" : w.pts < 0 ? "n" : ""}"><b>${w.pts > 0 ? "+" : ""}${w.pts}</b><span>${esc(w.text)}</span></div>`).join("");
+  light();
+}
+function light() {
+  const k = document.querySelectorAll(".step")[stepI].dataset.k;
+  document.querySelectorAll("#r-why div").forEach((el) => { const hit = k === "stamp" || groups[k].test(el.textContent); el.classList.toggle("lit", hit && k !== "stamp"); el.classList.toggle("dim", !hit); });
+  if (k === "stamp") { const s = $("#r-stamp"); s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); }
+}
+function go(i) {
+  stepI = i; document.querySelectorAll(".step").forEach((s, j) => { s.classList.toggle("on", j === i); const p = s.querySelector(".pg"); p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; });
+  light(); clearTimeout(stepT); stepT = setTimeout(() => go((stepI + 1) % 4), 5000);
+}
+document.querySelectorAll(".step").forEach((s, i) => (s.onclick = () => go(i)));
+
+// bento: dev record of a real token, alert toasts from real alerts
+async function bento(d) {
+  const any = [...(d?.fresh ?? []), ...(d?.hot ?? [])].find((c) => c.devSells > 0);
+  if (any) {
+    const t = await api("/token/" + any.addr).catch(() => null);
+    if (t) $("#b-dev").innerHTML = `<div><b>$${esc(t.symbol)}</b><span class="chip bad">dev sold</span></div>` + (t.dev.past.slice(0, 3).map((p) => `<div><span>$${esc(p.symbol)}</span><span>peak ${usd(p.peakMcapEth * t.ethUsd)} ${p.devSold ? '<span class="chip bad">sold</span>' : '<span class="chip ok">held</span>'}</span></div>`).join("") || `<div><span>First launch from this dev</span><span class="muted">—</span></div>`);
+  }
+  const churn = [...(d?.fresh ?? []), ...(d?.hot ?? [])].find((c) => c.flags.some((f) => /bot churn/.test(f)));
+  if (churn) { $("#b-tr").textContent = churn.trades.toLocaleString(); $("#b-ho").textContent = churn.holders; $("#b-ch").textContent = "$" + churn.symbol + ", live right now"; }
+  const al = await api("/alerts").catch(() => []);
+  $("#b-toasts").innerHTML = al.slice(0, 3).map((a, i) => `<div style="animation-delay:${i * .25}s"><em class="${a.kind === "dev_sell" ? "" : "g"}">${a.kind === "dev_sell" ? "DEV SELL" : a.kind === "whale_buy" ? "BIG BUY" : "GRAD"}</em><span>${esc(a.text)}</span></div>`).join("");
+}
+
+const d = await board(); stats(); report(d); bento(d); go(0);
+setInterval(board, 5000); setInterval(stats, 15000);
+const cfg = await api("/config").catch(() => ({}));
+if (cfg.token) { $("#ca").textContent = cfg.token.slice(0, 6) + "…" + cfg.token.slice(-4); $("#vet-ca").textContent = cfg.token.slice(0, 10) + "…" + cfg.token.slice(-8); const b = $("#cacopy"); b.hidden = false; b.onclick = () => navigator.clipboard.writeText(cfg.token); }
+</script>
+</body>
+</html>

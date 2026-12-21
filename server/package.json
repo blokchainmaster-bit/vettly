@@ -1,0 +1,1 @@
+{ "name": "@vettly/indexer", "private": true, "type": "module", "engines": { "node": ">=24" }, "dependencies": { "viem": "^2.31.0" } }

@@ -1,0 +1,7 @@
+node_modules/
+server/data/
+*.sqlite*
+.env
+.deploy-secrets
+design/raw/
+.DS_Store

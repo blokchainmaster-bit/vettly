@@ -1,0 +1,3 @@
+{ "name": "@vettly/web-src", "private": true, "type": "module",
+  "scripts": { "build": "esbuild trade.mjs --bundle --format=esm --minify --target=es2020 --outfile=../web/trade.js" },
+  "devDependencies": { "esbuild": "0.25.12", "viem": "^2.31.0" } }
