@@ -113,7 +113,7 @@
   <div class="faq rv">
     <details><summary>Is a high score a buy signal?</summary><p>No. The score reads what already happened on-chain: snipers, dev actions, holder spread. It can't see the future and a strong token can still go to zero. It is not financial advice.</p></details>
     <details><summary>Where does the data come from?</summary><p>Vettly runs its own indexer on the Robinhood Chain RPC: Pons launch events, every Uniswap v4 swap in Pons pools, bonding curve trades and token transfers. No third-party APIs.</p></details>
-    <details><summary>Which tokens are covered?</summary><p>Every Pons launch (instant pools and bonding curves) from the last 72 hours paired with ETH. Tokens paired with other assets are listed but not yet priced.</p></details>
+    <details><summary>Which tokens are covered?</summary><p>Every Pons launch (instant pools and bonding curves) from the last 72 hours paired with ETH, USDG or a stock token. Non-ETH pairs are priced through on-chain Uniswap quotes; the few pairs with no pool yet are left out.</p></details>
     <details><summary>Is trading through Vettly safe?</summary><p>Your wallet signs every transaction and sends it straight to the Pons contracts (Uniswap v4 Universal Router or the bonding curve). Vettly adds no fee and never holds funds. The code has not been audited; trade amounts you can afford to lose.</p></details>
     <details><summary>Is Vettly affiliated with Pons or Robinhood?</summary><p>No. Vettly is an independent tool that reads public on-chain data.</p></details>
   </div>

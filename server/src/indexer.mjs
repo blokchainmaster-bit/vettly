@@ -1,12 +1,13 @@
 // Follows every Pons launch on Robinhood Chain: launches (v2 curve and v3 instant), graduations, every trade
 // (Uniswap v4 swaps and curve buys/sells) and every token transfer (holders). All state lives in SQLite.
-import { createPublicClient, http, getAddress } from "viem";
+import { createPublicClient, http, getAddress, parseAbi } from "viem";
 import { A, EV, ABI, poolOf, INFRA } from "./pons.mjs";
 import { kv } from "./db.mjs";
 
 const ZERO = "0x0000000000000000000000000000000000000000";
 const lc = (a) => a.toLowerCase();
 const isEthPair = (p) => lc(p) === ZERO || lc(p) === lc(A.weth);
+const ERC20 = parseAbi(["function decimals() view returns (uint8)"]);
 
 export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, log = console.log }) {
   const client = createPublicClient({ transport: http(rpcUrl, { batch: { batchSize: 50 }, retryCount: 4, timeout: 30_000 }) });
@@ -19,6 +20,40 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
     tokens.set(t.addr, t);
     if (t.pool_id) pools.set(t.pool_id, t);
     if (t.curve && !t.graduated) curves.set(lc(t.curve), t);
+  }
+
+  // Tokens paired with something other than ETH (USDG, stock tokens, cbBTC...) are priced in ETH through
+  // Uniswap v3 quotes of the pair token: the best USDG quote (deepest pool) converted with ETH/USD,
+  // else the best WETH quote. Refreshed every minute; pairs with no pool stay unpriced.
+  const pairEth = new Map(); // pair(lc) -> { dec, eth: ETH per 1 whole pair token }
+  const conv = (pair) => (isEthPair(pair) ? { dec: 18, eth: 1 } : pairEth.get(lc(pair)) ?? null);
+  async function bestQuote(tokenIn, tokenOut, amountIn) {
+    let best = 0n;
+    for (const fee of [500, 3000, 10000]) {
+      try {
+        const { result } = await client.simulateContract({ address: A.v3QuoterV2, abi: ABI.quoterV2, functionName: "quoteExactInputSingle", args: [{ tokenIn, tokenOut, amountIn, fee, sqrtPriceLimitX96: 0n }] });
+        if (result[0] > best) best = result[0];
+      } catch {}
+    }
+    return best;
+  }
+  async function refreshPairs() {
+    const pairs = db.prepare("SELECT DISTINCT pair FROM tokens WHERE pair IS NOT NULL").all().map((r) => r.pair).filter((p) => p && !isEthPair(p));
+    for (const pair of pairs) {
+      try {
+        let dec = pairEth.get(pair)?.dec;
+        if (dec == null) dec = Number(await client.readContract({ address: getAddress(pair), abi: ERC20, functionName: "decimals" }));
+        let eth = 0;
+        if (pair === lc(A.usdg)) eth = ethUsd > 0 ? 1 / ethUsd : 0;
+        else {
+          const unit = 10n ** BigInt(dec), probe = unit / 100n || 1n; // quote 1% of a unit so thin pools don't skew it
+          const toUsd = ethUsd > 0 ? await bestQuote(getAddress(pair), A.usdg, probe) : 0n;
+          if (toUsd > 0n) eth = (Number(toUsd) / 1e6) * Number(unit / probe) / ethUsd;
+          else { const toEth = await bestQuote(getAddress(pair), A.weth, probe); if (toEth > 0n) eth = (Number(toEth) / 1e18) * Number(unit / probe); }
+        }
+        if (eth > 0) pairEth.set(pair, { dec, eth }); else if (!pairEth.has(pair)) pairEth.set(pair, { dec, eth: 0 });
+      } catch {}
+    }
   }
 
   async function blockTimes(from, to) {
@@ -145,7 +180,7 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
     const unknown = new Set();
     for (const l of swaps) {
       const t = pools.get(l.args.id) ?? pools.get(lc(l.args.id));
-      if (!t || !isEthPair(t.pair)) continue;
+      if (!t || !(conv(t.pair)?.eth > 0)) continue;
       const tokIs0 = t.token_is0 === 1;
       const buy = Number(tokIs0 ? l.args.amount1 : l.args.amount0) < 0;
       const moves = byTx.get(l.transactionHash + t.addr) ?? [];
@@ -173,19 +208,20 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
       // trades on Uniswap v4 pools
       for (const l of swaps) {
         const t = pools.get(l.args.id) ?? pools.get(lc(l.args.id));
-        if (!t || !isEthPair(t.pair)) continue;
+        const q = t && conv(t.pair);
+        if (!q || !(q.eth > 0)) continue;
         const tokIs0 = t.token_is0 === 1;
-        const dEth = Number(tokIs0 ? l.args.amount1 : l.args.amount0) / 1e18;
+        const dEth = (Number(tokIs0 ? l.args.amount1 : l.args.amount0) / 10 ** q.dec) * q.eth;
         const dTok = Number(tokIs0 ? l.args.amount0 : l.args.amount1) / 1e18;
         const side = dEth < 0 ? "buy" : "sell"; // deltas are the swapper's: negative = paid into the pool
         const trader = traderOf.get(l.transactionHash + l.logIndex) ?? senders.get(l.transactionHash);
         if (!trader) continue;
         const p = (Number(l.args.sqrtPriceX96) / 2 ** 96) ** 2; // currency1 per currency0
-        trade(t, l, tsOf(l.blockNumber), trader, side, Math.abs(dEth), Math.abs(dTok), tokIs0 ? p : 1 / p);
+        trade(t, l, tsOf(l.blockNumber), trader, side, Math.abs(dEth), Math.abs(dTok), (tokIs0 ? p : 1 / p) * 10 ** (18 - q.dec) * q.eth);
       }
       // trades on v2 bonding curves
-      for (const l of cbuys) { const t = curves.get(lc(l.address)); if (t && isEthPair(t.pair)) trade(t, l, tsOf(l.blockNumber), lc(l.args.recipient), "buy", Number(l.args.quoteIn) / 1e18, Number(l.args.tokensOut) / 1e18); }
-      for (const l of csells) { const t = curves.get(lc(l.address)); if (t && isEthPair(t.pair)) trade(t, l, tsOf(l.blockNumber), lc(l.args.seller), "sell", Number(l.args.quoteOut) / 1e18, Number(l.args.tokensIn) / 1e18); }
+      for (const l of cbuys) { const t = curves.get(lc(l.address)), q = t && conv(t.pair); if (q?.eth > 0) trade(t, l, tsOf(l.blockNumber), lc(l.args.recipient), "buy", (Number(l.args.quoteIn) / 10 ** q.dec) * q.eth, Number(l.args.tokensOut) / 1e18); }
+      for (const l of csells) { const t = curves.get(lc(l.address)), q = t && conv(t.pair); if (q?.eth > 0) trade(t, l, tsOf(l.blockNumber), lc(l.args.seller), "sell", (Number(l.args.quoteOut) / 10 ** q.dec) * q.eth, Number(l.args.tokensIn) / 1e18); }
       db.prepare("DELETE FROM balances WHERE bal < 1").run();
       kv.set(db, "cursor", (to + 1n).toString());
       kv.set(db, "head_ts", tsOf(to));
@@ -222,7 +258,8 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
 
   async function run() {
     await refreshEthUsd();
-    setInterval(refreshEthUsd, 60_000);
+    await refreshPairs();
+    setInterval(() => refreshEthUsd().then(refreshPairs), 60_000);
     let from = await startBlock(await client.getBlockNumber());
     let span = step;
     log(`indexing from block ${from}`);
@@ -246,5 +283,5 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
     }
   }
 
-  return { run, client, ethUsd: () => ethUsd };
+  return { run, client, ethUsd: () => ethUsd, pairPriced: (p) => (conv(p)?.eth ?? 0) > 0 };
 }

@@ -49,7 +49,8 @@ function board() {
   if (Date.now() - boardCache.at < 3000) return boardCache.body;
   const now = nowTs();
   const pick = (sql, ...a) => db.prepare(sql).all(...a).map((t) => card(t, now));
-  const fresh = pick("SELECT * FROM tokens WHERE created_ts >= ? AND pair IN ('0x0000000000000000000000000000000000000000', '0x0bd7d308f8e1639fab988df18a8011f41eacad73') ORDER BY created_ts DESC LIMIT 40", now - 3600);
+  const fresh = db.prepare("SELECT * FROM tokens WHERE created_ts >= ? ORDER BY created_ts DESC LIMIT 60").all(now - 3600)
+    .filter((t) => indexer.pairPriced(t.pair)).slice(0, 40).map((t) => card(t, now));
   const hotAddrs = db.prepare("SELECT token, SUM(eth) v FROM trades WHERE ts >= ? GROUP BY token ORDER BY v DESC LIMIT 40").all(now - 3600).map((r) => r.token);
   const hot = hotAddrs.map((a) => db.prepare("SELECT * FROM tokens WHERE addr=?").get(a)).filter(Boolean).map((t) => card(t, now)).filter((c) => c.ageS > 900);
   const holding = pick(`SELECT t.* FROM tokens t WHERE t.created_ts <= ? AND t.created_ts >= ? AND t.last_trade_ts >= ? AND t.price_eth > 0
@@ -90,12 +91,26 @@ function tokenDetail(addr) {
       (SELECT price_eth FROM trades x WHERE x.token=? AND x.ts/?=t.ts/? ORDER BY ts DESC, li DESC LIMIT 1) c
     FROM trades t WHERE token=? GROUP BY b ORDER BY b`).all(step, step, addr, step, step, addr, step, step, addr)
     .map((r) => ({ t: r.b, o: r.o * t.supply * eth, h: r.hi * t.supply * eth, l: r.lo * t.supply * eth, c: r.c * t.supply * eth, v: r.v * eth }));
+  // A candle opens where the previous one closed (so the series is continuous), and minutes with no trades
+  // are drawn as flat candles at the last price instead of being skipped.
+  const filled = [];
+  for (const c of candles) {
+    const prev = filled[filled.length - 1];
+    if (prev) {
+      for (let b = prev.t + step; b < c.t && filled.length < 2000; b += step) filled.push({ t: b, o: prev.c, h: prev.c, l: prev.c, c: prev.c, v: 0 });
+      const o = filled[filled.length - 1].c;
+      c.o = o; c.h = Math.max(c.h, o); c.l = Math.min(c.l, o);
+    }
+    filled.push(c);
+  }
+  const lastB = Math.floor(now / step) * step;
+  for (let p = filled[filled.length - 1]; p && p.t + step <= lastB && filled.length < 2000; p = filled[filled.length - 1]) filled.push({ t: p.t + step, o: p.c, h: p.c, l: p.c, c: p.c, v: 0 });
   // top traders by realised + unrealised result, in ETH
   const traders = db.prepare(`SELECT trader, SUM(CASE WHEN side='buy' THEN eth ELSE 0 END) spent, SUM(CASE WHEN side='sell' THEN eth ELSE 0 END) got,
       SUM(CASE WHEN side='buy' THEN amount ELSE -amount END) net FROM trades WHERE token=? GROUP BY trader`).all(addr)
     .map((r) => { const held = db.prepare("SELECT bal FROM balances WHERE token=? AND holder=?").get(addr, r.trader)?.bal ?? 0; const pnl = r.got + held * (t.price_eth ?? 0) - r.spent; return { addr: r.trader, spentUsd: r.spent * eth, pnlUsd: pnl * eth, holding: held > 0, dev: r.trader === t.deployer }; })
     .sort((a, b) => b.pnlUsd - a.pnlUsd).slice(0, 15);
-  return { ...c, now, tradeList: trades, holderList: holders, candles, candleStep: step, traders };
+  return { ...c, now, tradeList: trades, holderList: holders, candles: filled.slice(-300), candleStep: step, traders };
 }
 
 function wallet(addr) {

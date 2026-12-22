@@ -43,7 +43,7 @@ body{background:var(--soft)} .d{max-width:820px;margin:0 auto;padding:40px 20px 
 <li><b>Holder</b>: a wallet with at least 0.001% of supply. Pons contracts, the Uniswap v4 PoolManager and the bonding curve are not holders.</li>
 <li><b>Market cap</b>: pool price × 1B supply, priced in ETH and converted with the ETH/USDG Uniswap price on Robinhood Chain.</li>
 <li><b>Trader</b>: the wallet that received the tokens on a buy or sent them on a sell; if neither is visible, the transaction sender.</li>
-<li><b>Coverage</b>: Pons instant launches (Uniswap v4) and bonding-curve launches from the last 72 hours, paired with ETH.</li>
+<li><b>Coverage</b>: Pons instant launches (Uniswap v4) and bonding-curve launches from the last 72 hours, paired with ETH or another asset with an on-chain Uniswap price (USDG, stock tokens, cbBTC). Non-ETH pairs are converted to ETH with live pool quotes.</li>
 </ul>
 <h2>API</h2>
 <p>The terminal runs on a public read-only JSON API: <code>/api/board</code>, <code>/api/token/&lt;address&gt;</code>, <code>/api/wallet/&lt;address&gt;</code>, <code>/api/alerts</code>, <code>/api/stats</code>, and a live <code>/api/stream</code> (server-sent events). Rate limit: 240 requests a minute per IP.</p>
