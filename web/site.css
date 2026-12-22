@@ -30,7 +30,7 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 700; letter-spacing: -.035em
 .btn .ar { transition: transform .2s var(--ease); } .btn:hover .ar { transform: translateX(3px); }
 
 .logo { display: flex; align-items: center; gap: 9px; font: 700 21px/1 var(--disp); letter-spacing: -.045em; }
-.logo svg { width: 28px; height: 28px; }
+.logo svg { width: 30px; height: 30px; }
 
 /* score stamp */
 .stamp { --c: var(--fair); --t: var(--fairT); position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--c); color: var(--c); background: var(--t); font: 700 16px/1 var(--disp); letter-spacing: -.03em; flex: none; transform: rotate(-8deg); }
