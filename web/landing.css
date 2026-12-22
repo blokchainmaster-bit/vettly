@@ -1,15 +1,7 @@
-/* landing palette: blush paper, navy ink, lavender glass (matches the rendered hero) */
-:root {
-  --bg: #FCF5F2; --soft: #F7EAE5; --soft2: #F0DDD6; --ink: #23204F; --ink2: #4A4569; --mute: #7A7190; --faint: #B5AABF;
-  --line: #EEDFD9; --line2: #E2CFC8;
-  --hl: #D9CEFF; --hl2: #B9A6F2; --hlT: rgba(185,166,242,.28);
-  --lav: #8B74E8; --navy2: #312D66;
-  --sh: 0 1px 2px rgba(35,32,79,.05), 0 10px 26px -14px rgba(35,32,79,.22);
-}
+/* palette variables live in site.css (shared with the terminal) */
 .btn.dark { background: var(--ink); border-color: var(--ink); } .btn.dark:hover { background: var(--navy2); }
 .btn.hlb { background: #fff; border-color: #fff; color: var(--ink); } .btn.hlb:hover { background: var(--hl); border-color: var(--hl); }
 .btn:hover { background: var(--soft); }
-:focus-visible { outline-color: var(--lav); }
 .wrap { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
 .nav { position: fixed; top: 8px; left: 0; right: 0; z-index: 50; }
 .nav .bar { display: flex; align-items: center; gap: 18px; height: 60px; padding: 0 10px 0 14px; border-radius: 16px; background: rgba(244,245,242,.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); transition: box-shadow .3s; }

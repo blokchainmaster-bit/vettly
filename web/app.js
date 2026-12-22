@@ -249,13 +249,13 @@ function chart(t) {
   const g = cv.getContext("2d"); g.scale(dpr, dpr);
   const cs = t.candles.slice(-120);
   $("#tf").textContent = `${t.candleStep / 60}m candles · market cap`;
-  if (!cs.length) { g.fillStyle = "#737869"; g.font = "13px Geist Mono, monospace"; g.fillText("No trades yet", 16, H / 2); return; }
+  if (!cs.length) { g.fillStyle = "#7A7190"; g.font = "13px Geist Mono, monospace"; g.fillText("No trades yet", 16, H / 2); return; }
   const pad = { l: 12, r: 64, t: 34, b: 22 };
   const hi = Math.max(...cs.map((c) => c.h)), lo = Math.min(...cs.map((c) => c.l));
   const span = hi - lo || hi * 0.1 || 1;
   const y = (v) => pad.t + (1 - (v - lo) / span) * (H - pad.t - pad.b);
   const cw = (W - pad.l - pad.r) / Math.max(cs.length, 30);
-  g.strokeStyle = "#ECEEE8"; g.fillStyle = "#A7AB9F"; g.font = "11px Geist Mono, monospace"; g.lineWidth = 1;
+  g.strokeStyle = "#F0E3DE"; g.fillStyle = "#B5AABF"; g.font = "11px Geist Mono, monospace"; g.lineWidth = 1;
   for (let i = 0; i <= 4; i++) { const v = lo + (span * i) / 4, yy = y(v); g.beginPath(); g.moveTo(pad.l, yy); g.lineTo(W - pad.r, yy); g.stroke(); g.fillText(usd(v), W - pad.r + 8, yy + 4); }
   cs.forEach((c, i) => {
     const x = pad.l + i * cw + cw / 2, up = c.c >= c.o;
@@ -265,8 +265,8 @@ function chart(t) {
     g.fillRect(x - Math.max(1, cw * 0.32), top, Math.max(2, cw * 0.64), h);
   });
   const last = cs[cs.length - 1];
-  g.fillStyle = "#C9F23A"; g.fillRect(W - pad.r + 2, y(last.c) - 9, pad.r - 4, 18);
-  g.fillStyle = "#141613"; g.fillText(usd(last.c), W - pad.r + 6, y(last.c) + 4);
+  g.fillStyle = "#D9CEFF"; g.fillRect(W - pad.r + 2, y(last.c) - 9, pad.r - 4, 18);
+  g.fillStyle = "#23204F"; g.fillText(usd(last.c), W - pad.r + 6, y(last.c) + 4);
   cv.onmousemove = (e) => { const i = Math.floor((e.offsetX - pad.l) / cw); const c = cs[i]; $("#tip").textContent = c ? `O ${usd(c.o)}  H ${usd(c.h)}  L ${usd(c.l)}  C ${usd(c.c)}  vol ${usd(c.v)}` : ""; };
   cv.onmouseleave = () => ($("#tip").textContent = "");
 }
