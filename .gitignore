@@ -5,3 +5,5 @@ server/data/
 .deploy-secrets
 design/raw/
 .DS_Store
+design/blender/out/
+design/blender/*.blend1

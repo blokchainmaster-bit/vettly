@@ -1,5 +1,6 @@
 import http from "node:http";
 import { readFile, stat, writeFile, mkdir } from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -166,7 +167,7 @@ function limited(ip) {
 }
 setInterval(() => hits.clear(), 10 * 60_000);
 
-const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".json": "application/json", ".woff2": "font/woff2" };
+const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".json": "application/json", ".woff2": "font/woff2", ".mp4": "video/mp4", ".webm": "video/webm", ".jpg": "image/jpeg" };
 const PAGES = { "/": "index.html", "/board": "app.html", "/t": "app.html", "/w": "app.html", "/alerts": "app.html", "/docs": "docs.html" };
 
 const sseClients = new Set();
@@ -224,6 +225,19 @@ const server = http.createServer(async (req, res) => {
     const st = await stat(full).catch(() => null);
     if (!st?.isFile()) { res.writeHead(404, { "content-type": "text/plain" }); return res.end("not found"); }
     const ext = path.extname(full);
+    if (ext === ".mp4" || ext === ".webm") {
+      // video needs byte ranges (Safari refuses to play without them)
+      const type = MIME[ext], size = st.size, m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+      if (m) {
+        let start = m[1] === "" ? size - Number(m[2]) : Number(m[1]);
+        let end = m[1] !== "" && m[2] !== "" ? Number(m[2]) : size - 1;
+        if (!(start >= 0 && start <= end && end < size)) { res.writeHead(416, { "content-range": `bytes */${size}` }); return res.end(); }
+        res.writeHead(206, { "content-type": type, "content-length": end - start + 1, "content-range": `bytes ${start}-${end}/${size}`, "accept-ranges": "bytes", "cache-control": "public, max-age=3600" });
+        return createReadStream(full, { start, end }).pipe(res);
+      }
+      res.writeHead(200, { "content-type": type, "content-length": size, "accept-ranges": "bytes", "cache-control": "public, max-age=3600" });
+      return createReadStream(full).pipe(res);
+    }
     res.writeHead(200, { "content-type": MIME[ext] ?? "application/octet-stream", "cache-control": ext === ".html" ? "no-cache" : "public, max-age=300" });
     res.end(await readFile(full));
   } catch (e) {

@@ -27,17 +27,33 @@
 </div></header>
 
 <main>
-<section class="hero wrap">
-  <span class="tag"><b>LIVE</b> Reading every Pons launch on Robinhood Chain</span>
-  <h1>
-    <span class="ln">Every Pons launch,</span>
-    <span class="ln"><span class="ichip"><span class="stamp strong" id="hs">78</span><span class="cnt"><span>score</span><b id="hsym">$—</b></span></span> vetted <span class="ichip"><span class="cnt"><span>launches 24h</span><b id="hl">—</b></span></span> before</span>
-    <span class="ln">you click buy.</span>
-  </h1>
-  <p class="lead">Vettly scores each new token from what the chain shows: who sniped it, what the dev did, how the bags are spread. Every point comes with its reason.</p>
-  <div class="ctas"><a class="btn dark lg" href="/board">Open the terminal <span class="ar">→</span></a><a class="btn lg" href="#report">How the score works</a></div>
-  <p class="note">Free · no sign-up · trades from your own wallet with 0% Vettly fee</p>
+<section class="h3">
+  <div class="h3-wrap" id="h3w" aria-hidden="true">
+    <div class="h3-stage" id="h3s">
+      <picture><source type="image/webp" srcset="/hero/plate-1600.webp 1600w, /hero/plate.webp 2400w" sizes="(max-width: 760px) 200vw, 100vw"><img src="/hero/plate.jpg" alt="" decoding="async" fetchpriority="high"></picture>
+      <canvas id="h3c"></canvas>
+    </div>
+    <div class="h3-ov" id="h3o"></div>
+  </div>
+  <script>
+    (() => { // size the 16:10 plate box before the 3D module loads, so nothing jumps
+      const w = document.getElementById("h3w"), s = document.getElementById("h3s");
+      const fit = () => { const W = w.clientWidth, H = w.clientHeight, n = innerWidth < 760; let k = Math.max(W / 1600, H / 1000); if (n) k *= 1.45;
+        const sw = 1600 * k, sh = 1000 * k;
+        const x = n ? Math.min(0, Math.max(W - sw, W * 0.52 - sw * 0.7)) : (W - sw) * 0.72, y = n ? Math.min(0, Math.max(H - sh, H * 0.5 - sh * 0.5)) : (H - sh) * 0.5;
+        Object.assign(s.style, { width: sw + "px", height: sh + "px", left: x + "px", top: y + "px" }); };
+      fit(); addEventListener("resize", fit);
+    })();
+  </script>
+  <div class="wrap h3-copy">
+    <span class="eyebrow"><i class="dot"></i><span id="h3live">Reading every Pons launch</span></span>
+    <h1>Every launch,<br>vetted.</h1>
+    <p>Vettly reads each new Pons token straight from the chain and stamps it before you buy: who sniped it, what the dev did, how the bags are spread.</p>
+    <div class="ctas"><a class="btn dark lg" href="/board">Open the terminal <span class="ar">→</span></a><a class="tlink" href="#report">How the stamp works <span class="ar">→</span></a></div>
+  </div>
+</section>
 
+<section class="wrap boardsec">
   <div class="frame rv" id="frame">
     <div class="mini">
       <div class="col"><header>Just launched <i class="dot"></i></header><div id="m-fresh"></div></div>
@@ -130,6 +146,7 @@ const seen = new Set();
 async function board() {
   const d = await api("/board").catch(() => null);
   if (!d) { $("#cap").textContent = "Live board · offline right now"; return; }
+  heroTokens = [...d.fresh, ...d.hot].filter((c) => c.mcapUsd > 0).map((c) => ({ symbol: c.symbol, score: c.score, flag: c.flags[0] }));
   const boot = !seen.size;
   for (const k of ["fresh", "hot", "holding"]) {
     $("#m-" + k).innerHTML = d[k].slice(0, 5).map((c) => {
@@ -139,12 +156,11 @@ async function board() {
   }
   $("#cap").textContent = "Live board · real Pons tokens · updates every 5s";
   const top = d.hot[0] ?? d.fresh[0];
-  if (top) { $("#hs").textContent = top.score; $("#hs").className = "stamp " + top.band; $("#hsym").textContent = "$" + top.symbol.slice(0, 8); }
   return d;
 }
 async function stats() {
   const s = await api("/stats").catch(() => null); if (!s) return;
-  $("#hl").textContent = s.launches24h; $("#k-l").textContent = s.launches24h; $("#k-v").textContent = usd(s.volume24hUsd);
+  $("#h3live").textContent = `${s.launches24h} launches read · last 24h`; $("#k-l").textContent = s.launches24h; $("#k-v").textContent = usd(s.volume24hUsd);
   $("#k-t").textContent = s.traders24h.toLocaleString(); $("#k-d").textContent = s.devSells24h;
 }
 
@@ -186,6 +202,9 @@ async function bento(d) {
   $("#b-toasts").innerHTML = al.slice(0, 3).map((a, i) => `<div style="animation-delay:${i * .25}s"><em class="${a.kind === "dev_sell" ? "" : "g"}">${a.kind === "dev_sell" ? "DEV SELL" : a.kind === "whale_buy" ? "BIG BUY" : "GRAD"}</em><span>${esc(a.text)}</span></div>`).join("");
 }
 
+let heroTokens = [];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+import("/hero3d.js").then((m) => m.startHero({ wrap: $("#h3w"), stage: $("#h3s"), canvas: $("#h3c"), overlay: $("#h3o"), getTokens: () => heroTokens, reduced })).catch((e) => console.warn("hero 3d off", e));
 const d = await board(); stats(); report(d); bento(d); go(0);
 setInterval(board, 5000); setInterval(stats, 15000);
 const cfg = await api("/config").catch(() => ({}));
