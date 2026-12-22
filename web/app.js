@@ -255,7 +255,7 @@ function chart(t) {
   const span = hi - lo || hi * 0.1 || 1;
   const y = (v) => pad.t + (1 - (v - lo) / span) * (H - pad.t - pad.b);
   const cw = (W - pad.l - pad.r) / Math.max(cs.length, 30);
-  g.strokeStyle = "#F0E3DE"; g.fillStyle = "#B5AABF"; g.font = "11px Geist Mono, monospace"; g.lineWidth = 1;
+  g.strokeStyle = "#ECE7E2"; g.fillStyle = "#B5AABF"; g.font = "11px Geist Mono, monospace"; g.lineWidth = 1;
   for (let i = 0; i <= 4; i++) { const v = lo + (span * i) / 4, yy = y(v); g.beginPath(); g.moveTo(pad.l, yy); g.lineTo(W - pad.r, yy); g.stroke(); g.fillText(usd(v), W - pad.r + 8, yy + 4); }
   cs.forEach((c, i) => {
     const x = pad.l + i * cw + cw / 2, up = c.c >= c.o;

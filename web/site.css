@@ -1,6 +1,6 @@
 :root {
-  --bg: #FCF5F2; --soft: #F7EAE5; --soft2: #F0DDD6; --ink: #23204F; --ink2: #4A4569; --mute: #7A7190; --faint: #B5AABF;
-  --line: #EEDFD9; --line2: #E2CFC8;
+  --bg: #FBF9F7; --soft: #F3F0EC; --soft2: #E9E4DF; --ink: #23204F; --ink2: #4A4569; --mute: #7A7190; --faint: #B5AABF;
+  --line: #ECE7E2; --line2: #DCD5CE;
   --hl: #D9CEFF; --hl2: #B9A6F2; --hlT: rgba(185,166,242,.28); --lav: #8B74E8; --navy2: #312D66;
   --ok: #138A52; --okT: rgba(19,138,82,.11); --fair: #2E62D9; --fairT: rgba(46,98,217,.10);
   --warn: #B86E00; --warnT: rgba(232,161,0,.14); --bad: #D23A2A; --badT: rgba(210,58,42,.10);

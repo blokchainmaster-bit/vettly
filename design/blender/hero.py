@@ -71,7 +71,7 @@ def principled(nodes):
     return nodes.get("Principled BSDF")
 
 floor_m, n, l = mat("floor")
-b = principled(n); b.inputs["Base Color"].default_value = (0.70, 0.60, 0.585, 1); b.inputs["Roughness"].default_value = 0.9
+b = principled(n); b.inputs["Base Color"].default_value = (0.70, 0.655, 0.63, 1); b.inputs["Roughness"].default_value = 0.9
 
 slab_m, n, l = mat("slab")
 b = principled(n); b.inputs["Base Color"].default_value = (0.92, 0.89, 0.87, 1); b.inputs["Roughness"].default_value = 0.32
@@ -288,7 +288,7 @@ for f in range(FRAMES + 1):
 
 # ---------------------------------------------------------------- light, world, camera
 world = bpy.data.worlds.new("world"); scene.world = world; world.use_nodes = True
-bg = world.node_tree.nodes.get("Background"); bg.inputs[0].default_value = (0.78, 0.68, 0.68, 1); bg.inputs[1].default_value = 0.8
+bg = world.node_tree.nodes.get("Background"); bg.inputs[0].default_value = (0.78, 0.74, 0.72, 1); bg.inputs[1].default_value = 0.8
 sun = bpy.data.lights.new("sun", "SUN"); sun.energy = 3.0; sun.angle = math.radians(9); sun.color = (1.0, 0.95, 0.9)
 so = bpy.data.objects.new("sun", sun); scene.collection.objects.link(so)
 so.rotation_euler = (Vector((-12, 9, 17)).normalized() * -1).to_track_quat("-Z", "Y").to_euler()

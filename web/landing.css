@@ -13,8 +13,8 @@
 .cachip b { font-weight: 600; } .cachip span { color: var(--mute); }
 .cachip button { width: 28px; height: 28px; border: 0; border-radius: 7px; background: var(--soft); cursor: pointer; display: grid; place-items: center; }
 
-.h3 { position: relative; height: max(760px, 100svh); overflow: hidden; --h3bg: #F9E1DC; background: var(--h3bg); --navy: #23204F; }
-.h3::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(rgba(249,225,220,0), var(--bg)); pointer-events: none; z-index: 1; }
+.h3 { position: relative; height: max(760px, 100svh); overflow: hidden; --h3bg: #F9EDE5; background: var(--h3bg); --navy: #23204F; }
+.h3::after { content: ""; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(rgba(249,237,229,0), var(--bg)); pointer-events: none; z-index: 1; }
 .h3-wrap { position: absolute; inset: 0; overflow: hidden; }
 .h3-stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .h3-stage img, .h3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -57,13 +57,13 @@
 .hero .ctas { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
 .hero .note { margin-top: 16px; font: 13px var(--mono); color: var(--mute); }
 
-.frame { margin-top: 56px; border-radius: 28px; background: var(--soft) radial-gradient(circle at 1px 1px, #E9D6CF 1px, transparent 1.2px) 0 0 / 18px 18px; border: 1px solid var(--line); padding: 28px; position: relative; overflow: hidden; }
+.frame { margin-top: 56px; border-radius: 28px; background: var(--soft) radial-gradient(circle at 1px 1px, #DDD6CF 1px, transparent 1.2px) 0 0 / 18px 18px; border: 1px solid var(--line); padding: 28px; position: relative; overflow: hidden; }
 .frame .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; text-align: left; }
 .frame .col { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--sh); }
 .frame .col header { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); font: 650 15px var(--disp); }
 .frame .col header .dot { margin-left: auto; }
 .frame .row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--line); transition: background .2s; }
-.frame .row:hover { background: #FDF8F6; }
+.frame .row:hover { background: #FAF8F6; }
 .frame .row .timg { width: 34px; height: 34px; border-radius: 9px; font-size: 12px; }
 .frame .row b { font: 650 14px var(--disp); } .frame .row small { display: block; font: 12px var(--mono); color: var(--mute); margin-top: 2px; }
 .frame .row .stamp { width: 38px; height: 38px; font-size: 14px; }
@@ -88,7 +88,7 @@ section.s { padding: 120px 0 0; }
 .step p { color: var(--mute); font-size: 15px; margin-top: 6px; max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); }
 .step.on { border-color: rgba(139,116,232,.55); box-shadow: 0 0 0 3px rgba(185,166,242,.18), var(--sh); } .step.on p { max-height: 120px; }
 .step .pg { position: absolute; left: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, var(--hl2), var(--lav)); width: 0; } .step.on .pg { animation: pg 5s linear forwards; } @keyframes pg { to { width: 100%; } }
-.stage { border-radius: 24px; background: var(--soft) radial-gradient(circle at 1px 1px, #E9D6CF 1px, transparent 1.2px) 0 0 / 18px 18px; border: 1px solid var(--line); display: grid; place-items: center; padding: 30px; min-height: 460px; }
+.stage { border-radius: 24px; background: var(--soft) radial-gradient(circle at 1px 1px, #DDD6CF 1px, transparent 1.2px) 0 0 / 18px 18px; border: 1px solid var(--line); display: grid; place-items: center; padding: 30px; min-height: 460px; }
 .rcard { width: min(420px, 100%); background: #fff; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 30px 60px -30px rgba(35,32,79,.35); overflow: hidden; }
 .rcard .h { display: flex; gap: 12px; align-items: center; padding: 16px; border-bottom: 1px solid var(--line); }
 .rcard .h b { font: 650 18px var(--disp); } .rcard .h small { display: block; font: 12px var(--mono); color: var(--mute); }
@@ -151,8 +151,8 @@ footer .disc { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 }
 .h3-copy .btn.lg.dark:hover { background: #312D66; }
 /* nav over the blush hero: warm glass, navy type and button */
-.nav .bar { background: rgba(253,240,236,.62); border: 1px solid rgba(255,255,255,.75); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
-.nav.solid .bar { background: rgba(253,244,241,.9); }
+.nav .bar { background: rgba(253,248,244,.66); border: 1px solid rgba(255,255,255,.75); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3); }
+.nav.solid .bar { background: rgba(252,250,248,.92); }
 .nav .logo { color: #23204F; }
 .nav .links a { color: #4A4569; } .nav .links a:hover { background: rgba(35,32,79,.07); color: #23204F; }
 .nav .btn.dark { background: #23204F; border-color: #23204F; } .nav .btn.dark:hover { background: #312D66; }
