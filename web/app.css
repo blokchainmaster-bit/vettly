@@ -66,6 +66,8 @@ main { padding: 18px; max-width: 1640px; margin: 0 auto; }
 .thead .timg { width: 64px; height: 64px; border-radius: 16px; font-size: 22px; }
 .thead h1 { font-size: 30px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .thead h1 span { font: 500 16px var(--sans); color: var(--mute); letter-spacing: 0; }
+.thead > div { min-width: 0; flex: 1 1 0; }
+.thead .meta > * { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .thead .meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; font-size: 13px; color: var(--mute); }
 .soc { display: flex; gap: 6px; margin-left: auto; }
 .soc a { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line2); display: grid; place-items: center; transition: background .2s; } .soc a:hover { background: var(--soft); }
@@ -118,7 +120,7 @@ td a:hover { text-decoration: underline; }
 .alist a:hover { background: #FAF8F6; }
 .alist .timg { width: 32px; height: 32px; border-radius: 8px; font-size: 11px; }
 
-@media (max-width: 1180px) { .cols { grid-template-columns: 1fr 1fr; } .cols .col:last-child { grid-column: span 2; } .tgrid { grid-template-columns: 1fr; } .side { position: static; } .kpis { grid-template-columns: repeat(3, 1fr); } .kpis > div:nth-child(3) { border-right: 0; } .kpis > div:nth-child(-n+3) { border-bottom: 1px solid var(--line); } }
+@media (max-width: 1180px) { .cols { grid-template-columns: 1fr 1fr; } .cols .col:last-child { grid-column: span 2; } .tgrid { grid-template-columns: minmax(0, 1fr); } .side { position: static; } .kpis { grid-template-columns: repeat(3, 1fr); } .kpis > div:nth-child(3) { border-right: 0; } .kpis > div:nth-child(-n+3) { border-bottom: 1px solid var(--line); } }
 @media (max-width: 760px) {
   .cols { grid-template-columns: 1fr; } .cols .col:last-child { grid-column: auto; } .list { max-height: none; }
   .tabs { display: none; } .top .in { gap: 10px; padding: 0 12px; } .logo span { display: none; }
@@ -126,4 +128,5 @@ td a:hover { text-decoration: underline; }
   .wsum { grid-template-columns: 1fr 1fr; } .alist a { grid-template-columns: auto 1fr; } .alist a > :first-child, .alist a > :last-child { display: none; }
   .feed { left: 12px; right: 12px; width: auto; }
   .chart { height: 260px; }
+  td, th { padding: 8px 10px; }
 }

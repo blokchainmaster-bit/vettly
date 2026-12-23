@@ -63,6 +63,28 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
     return (n) => Math.round(Number(a.timestamp) + Number(BigInt(n) - from) * rate);
   }
 
+  // name/symbol reads sometimes fail on the public RPC (rate limits) and were stored blank; retry them a few at a time
+  async function fillMeta() {
+    const rows = db.prepare("SELECT addr FROM tokens WHERE symbol IS NULL OR symbol = '' ORDER BY created_ts DESC LIMIT 12").all();
+    let fixed = 0;
+    for (const { addr } of rows) {
+      const [name, symbol, info] = await Promise.all([
+        client.readContract({ address: addr, abi: ABI.token, functionName: "name" }).catch(() => ""),
+        client.readContract({ address: addr, abi: ABI.token, functionName: "symbol" }).catch(() => ""),
+        client.readContract({ address: addr, abi: ABI.token, functionName: "getTokenInfo" }).catch(() => null),
+      ]);
+      if (!String(symbol).trim()) continue;
+      const s = info?.[3] ?? {};
+      db.prepare(`UPDATE tokens SET symbol=?, name=?, image=CASE WHEN image='' THEN ? ELSE image END, description=CASE WHEN description='' THEN ? ELSE description END,
+        twitter=CASE WHEN twitter='' THEN ? ELSE twitter END, telegram=CASE WHEN telegram='' THEN ? ELSE telegram END, website=CASE WHEN website='' THEN ? ELSE website END WHERE addr=?`)
+        .run(String(symbol).slice(0, 24), String(name).slice(0, 64), info?.[1]?.slice(0, 300) ?? "", info?.[2]?.slice(0, 1200) ?? "",
+          s.twitter?.slice(0, 200) ?? "", s.telegram?.slice(0, 200) ?? "", s.website?.slice(0, 200) ?? "", addr);
+      remember(db.prepare("SELECT * FROM tokens WHERE addr=?").get(addr));
+      fixed++;
+    }
+    if (fixed) log(`metadata filled for ${fixed} token(s)`);
+  }
+
   async function addToken(version, l, tsOf) {
     const token = lc(l.args.token);
     if (tokens.has(token)) return;
@@ -260,6 +282,7 @@ export function createIndexer(db, { rpcUrl, backfillHours = 24, step = 8000n, lo
     await refreshEthUsd();
     await refreshPairs();
     setInterval(() => refreshEthUsd().then(refreshPairs), 60_000);
+    setTimeout(fillMeta, 20_000); setInterval(fillMeta, 90_000);
     let from = await startBlock(await client.getBlockNumber());
     let span = step;
     log(`indexing from block ${from}`);
