@@ -24,7 +24,10 @@ Env: `RPC_URL` (default Robinhood public RPC), `DB_FILE`, `BACKFILL_HOURS` (firs
 
 ## Status
 
-- Checked against Dokiva on live tokens: trades and market cap match within a few %, holder counts match.
+- Cross-checked on live tokens against another Pons terminal: trades and market cap match within a few %, holder counts match.
 - Trading tested on an anvil fork of mainnet: buy + sell-all on a v3 pool and a v2 curve both succeed.
-- Not audited. Tokens paired with non-ETH assets (USDG, stock tokens: ~16% of launches) are listed but not priced yet.
-- Logo is a placeholder. $VET CA is set via `VET_TOKEN` after launch.
+- Not audited.
+- Non-ETH pairs (USDG, stock tokens) are priced through Uniswap v3 quotes; trading them is left to Pons.
+- $VET is not launched yet; its CA is set via `VET_TOKEN` after launch.
+
+Handover notes, deploy and launch checklist: see [PREPARE.md](PREPARE.md).
