@@ -137,6 +137,7 @@ section.s { padding: 120px 0 0; }
 .close .hl2 { color: var(--hl2); font-style: italic; }
 footer { padding: 60px 0 40px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; font-size: 14px; color: var(--mute); }
 footer h4 { color: var(--ink); font-size: 14px; margin-bottom: 10px; } footer a { display: block; padding: 3px 0; } footer a:hover { color: var(--ink); }
+@media (max-width: 760px) { footer a { padding: 10px 0; } }
 footer .disc { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 20px; font-size: 12.5px; line-height: 1.6; }
 
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); } .rv.on { opacity: 1; transform: none; }
